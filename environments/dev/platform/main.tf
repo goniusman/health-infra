@@ -66,8 +66,8 @@ module "argocd" {
   bookverse_namespace_dependency = module.kubernetes_bootstrap.bookverse_namespace
 
   # Override default Git parameters if needed
-  repo_url        = "https://github.com/goniusman/GitOps.git"
-  target_revision = "main"
+  repo_url        = "https://github.com/goniusman/health-infra.git"
+  target_revision = "master"
   app_path        = "helm/argocd-apps"
 
   depends_on = [

@@ -14,7 +14,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/goniusman/GitOps'
+    repoURL: 'https://github.com/goniusman/health-infra'
     targetRevision: main  # Changed from HEAD to your explicit branch name
     path: helm/bookverse/  # FIXED: Points to the exact folder where Chart.yaml lives
     helm:

@@ -26,7 +26,7 @@ spec:
           # $dev-repo points to the root of the Git source defined below
           - $dev-repo/helm/monitoring/prometheus-values.yaml
         # skipCrds: true
-    - repoURL: 'https://github.com/goniusman/GitOps.git'
+    - repoURL: 'https://github.com/goniusman/health-infra'
       targetRevision: main
       ref: dev-repo # This matches the $dev-repo prefix above
   syncPolicy:
