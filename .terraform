@@ -1,0 +1,1 @@
+echo -e "**/.terraform/\n*.tfstate\n*.tfstate.*" >> .gitignore
