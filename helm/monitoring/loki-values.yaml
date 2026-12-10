@@ -1,0 +1,50 @@
+# helm/monitoring/loki-values.yaml
+deploymentMode: SingleBinary
+
+singleBinary:
+  replicas: 1
+
+  persistence:
+    enabled: true
+    storageClass: standard
+    size: 1Gi
+
+  containerSecurityContext:
+    readOnlyRootFilesystem: false
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+
+
+loki:
+  auth_enabled: false
+  useTestSchema: true
+
+  commonConfig:
+    replication_factor: 1
+
+  storage:
+    type: filesystem
+
+backend:
+  replicas: 0
+read:
+  replicas: 0
+write:
+  replicas: 0
+
+minio:
+  enabled: false
+
+test:
+  enabled: false
+lokiCanary:
+  enabled: false
+chunksCache:
+  enabled: false
+resultsCache:
+  enabled: false
+
+# CHANGE THIS TO FALSE:
+gateway:
+  enabled: false
