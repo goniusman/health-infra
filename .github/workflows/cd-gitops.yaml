@@ -73,10 +73,10 @@ jobs:
             # This finds the item in the applications array matching the name and updates its tag
             yq e \
               "(.applications[] | select(.name == \"${SERVICE}\")).image.tag = \"${SHA}\"" \
-              -i helm/bookverse/values.yaml
+              -i helm/healthplatform/values.yaml
           done
       
-      # - name: Update Image Tags # (for object in helm/bookverse/values.yaml)
+      # - name: Update Image Tags # (for object in helm/healthplatform/values.yaml)
       #   run: |
       #     SERVICES='${{ steps.payload.outputs.services }}'
       #     SHA='${{ steps.payload.outputs.sha }}'
@@ -87,20 +87,20 @@ jobs:
 
       #       yq e \
       #         ".${SERVICE}.image.tag = \"${SHA}\"" \
-      #         -i helm/bookverse/values.yaml
+      #         -i helm/healthplatform/values.yaml
       #     done
 
       ############################################################
       # Validation layer (important in enterprise setups)
       ############################################################
       - name: Helm Lint
-        run: helm lint ./helm/bookverse
+        run: helm lint ./helm/healthplatform
 
       - name: Helm Render Check
         run: |
-          helm template bookverse \
-            ./helm/bookverse \
-            -f helm/bookverse/values.yaml > rendered.yaml
+          helm template healthplatform \
+            ./helm/healthplatform \
+            -f helm/healthplatform/values.yaml > rendered.yaml
 
       ############################################################
       # Idempotency guard (prevents empty commits)
@@ -147,7 +147,7 @@ jobs:
 
           SERVICES=$(echo '${{ steps.payload.outputs.services }}' | jq -r 'join(",")')
 
-          git add helm/bookverse/values.yaml
+          git add helm/healthplatform/values.yaml
 
           git commit -m "chore(gitops): deploy [$SERVICES] → ${GITHUB_SHA::7}"
 
