@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: healthplatform
+  name: healthlink
   # labels:
   #   # 🌟 THIS LINE TELLS ISTIO TO TAKE CONTROL OF THIS NAMESPACE
   #   istio-injection: enabled

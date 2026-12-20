@@ -42,12 +42,12 @@ spec:
         - name: routes-configs
           mountPath: /etc/nginx/routes/auth.conf
           subPath: auth.conf
-        - name: routes-configs
-          mountPath: /etc/nginx/routes/books.conf
-          subPath: books.conf
-        - name: routes-configs
-          mountPath: /etc/nginx/routes/orders.conf
-          subPath: orders.conf
+        # - name: routes-configs
+        #   mountPath: /etc/nginx/routes/books.conf
+        #   subPath: books.conf
+        # - name: routes-configs
+        #   mountPath: /etc/nginx/routes/orders.conf
+        #   subPath: orders.conf
         # - name: routes-configs
         #   mountPath: /etc/nginx/routes/users.conf
         #   subPath: users.conf
@@ -78,10 +78,10 @@ spec:
           items:
           - key: auth.conf
             path: auth.conf
-          - key: books.conf
-            path: books.conf
-          - key: orders.conf
-            path: orders.conf
+          # - key: books.conf
+          #   path: books.conf
+          # - key: orders.conf
+          #   path: orders.conf
           # - key: users.conf
           #   path: users.conf
           - key: review.conf
