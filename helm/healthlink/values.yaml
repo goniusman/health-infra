@@ -1,5 +1,5 @@
 global:
-  namespace: goniusman
+  namespace: healthlink
 applications:
   # gateway:
   - name: gateway
@@ -17,7 +17,7 @@ applications:
       targetPort: 3000
       type: ClusterIP
   # auth:
-  - name: auth
+  - name: hauth
     enabled: true
     rediness: true
     liveness: true
@@ -68,7 +68,7 @@ applications:
     service:
       port: 3000
   # review:
-  - name: review
+  - name: hreview
     enabled: true
     rediness: true
     liveness: true
@@ -81,7 +81,7 @@ applications:
       port: 3000
       # micro_port: 8877
   # notification:
-  - name: notification
+  - name: hnotification
     enabled: true
     rediness: false
     liveness: false
