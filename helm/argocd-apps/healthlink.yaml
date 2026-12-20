@@ -39,7 +39,7 @@ spec:
 # spec:
 #   project: default
 #   source:
-#     repoURL: https://github.com/goniusman/GitOps.git
+#     repoURL: https://github.com/goniusman/health-infra.git
 #     targetRevision: master
 #     path: helm/argocd-apps/istio-addons # 🌟 Points to the flat, simple YAML folder we pulled earlier
 #   destination:

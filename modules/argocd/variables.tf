@@ -17,7 +17,7 @@ variable "chart_version" {
 
 variable "repo_url" {
   type        = string
-  default     = "https://github.com/goniusman/GitOps.git"
+  default     = "https://github.com/goniusman/health-infra.git"
   description = "Git repository containing the GitOps manifests"
 }
 

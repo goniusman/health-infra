@@ -27,7 +27,7 @@ spec:
           - $dev-repo/helm/monitoring/prometheus-values.yaml
         # skipCrds: true
     - repoURL: 'https://github.com/goniusman/health-infra'
-      targetRevision: main
+      targetRevision: master
       ref: dev-repo # This matches the $dev-repo prefix above
   syncPolicy:
     automated:
@@ -59,8 +59,8 @@ spec:
         parameters:
           - name: loki.useTestSchema
             value: "true"
-    - repoURL: 'https://github.com/goniusman/GitOps.git'
-      targetRevision: main
+    - repoURL: 'https://github.com/goniusman/health-infra.git'
+      targetRevision: master
       ref: dev-repo
   syncPolicy:
     automated:
@@ -87,8 +87,8 @@ spec:
       helm:
         valueFiles:
           - $dev-repo/helm/monitoring/promtail-values.yaml
-    - repoURL: 'https://github.com/goniusman/GitOps.git'
-      targetRevision: main
+    - repoURL: 'https://github.com/goniusman/health-infra.git'
+      targetRevision: master
       ref: dev-repo
   syncPolicy:
     automated:
@@ -117,8 +117,8 @@ spec:
         valueFiles:
           # This maps your new custom values file onto the helm install execution
           - $dev-repo/helm/monitoring/jaeger-values.yaml
-    - repoURL: 'https://github.com/goniusman/GitOps.git'
-      targetRevision: main
+    - repoURL: 'https://github.com/goniusman/health-infra.git'
+      targetRevision: master
       ref: dev-repo
   syncPolicy:
     automated:
@@ -137,8 +137,8 @@ spec:
     server: 'https://kubernetes.default.svc'
     namespace: istio-system
   sources:
-    - repoURL: 'https://github.com/goniusman/GitOps.git'
-      targetRevision: main
+    - repoURL: 'https://github.com/goniusman/health-infra.git'
+      targetRevision: master
       path: helm/monitoring
       directory:
         include: 'istio-aliases.yaml'
