@@ -25,36 +25,11 @@ applications:
     replicaCount: 1
     image:
       repository: docker.io/goniusman/hauth
-      tag: "314af311a47e577cf7c24abf8b3f27c4c37f57e0"
+      tag: "fda8c305fe6e476982543aa891497b869a59f2bd"
     service:
       port: 3000
       micro_port: 8877
-  # book:
-  - name: book
-    enabled: false
-    rediness: true
-    liveness: true
-    startupProbe: true
-    replicaCount: 1
-    image:
-      repository: docker.io/goniusman/book
-      tag: "24661ced0f193692f6e70e938b857919d4195079"
-    service:
-      port: 3000
-      # micro_port: 8877
-  # order:
-  - name: order
-    enabled: false
-    rediness: true
-    liveness: true
-    startupProbe: true
-    replicaCount: 1
-    image:
-      repository: docker.io/goniusman/order
-      tag: "24661ced0f193692f6e70e938b857919d4195079"
-    service:
-      port: 3000
-      # micro_port: 8877
+ 
   # user:
   - name: user
     enabled: false
@@ -76,7 +51,7 @@ applications:
     replicaCount: 1
     image:
       repository: docker.io/goniusman/hreview
-      tag: "39fd49cb928ed3e3826b3dedfadb9b26528d37b1"
+      tag: "fda8c305fe6e476982543aa891497b869a59f2bd"
     service:
       port: 3000
       # micro_port: 8877
@@ -89,7 +64,7 @@ applications:
     replicaCount: 1
     image:
       repository: docker.io/goniusman/hnotification
-      tag: "2d79e6b3be75863bcfc6e537a6c1aa93774baa03"
+      tag: "fda8c305fe6e476982543aa891497b869a59f2bd"
     service:
       port: 3000
 # Default values for goniusman.
