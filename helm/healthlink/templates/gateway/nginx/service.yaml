@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: healthlink-nginx-gateway-service
+  namespace: healthlink
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+    name: http
+  selector:
+    app: healthlink-nginx-gateway

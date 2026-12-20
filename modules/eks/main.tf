@@ -99,10 +99,10 @@ resource "aws_eks_node_group" "main_nodes" {
 # }
 
 
-# Bookverse Namespace with Istio injection
-# resource "kubernetes_namespace" "bookverse" {
+# # healthlink Namespace with Istio injection
+# resource "kubernetes_namespace" "healthlink" {
 #   metadata {
-#     name = "bookverse"
+#     name = "healthlink"
 #     labels = {
 #       "istio-injection" = "enabled"
 #     }
@@ -119,4 +119,4 @@ resource "aws_eks_node_group" "main_nodes" {
 # output "cluster_name" { value = aws_eks_cluster.main.name }
 # output "cluster_endpoint" { value = aws_eks_cluster.main.endpoint }
 # output "cluster_certificate_authority_data" { value = aws_eks_cluster.main.certificate_authority[0].data }
-# output "bookverse_namespace" { value = kubernetes_namespace.bookverse.metadata[0].name }
+# output "healthlink_namespace" { value = kubernetes_namespace.healthlink.metadata[0].name }

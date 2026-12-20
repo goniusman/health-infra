@@ -31,8 +31,8 @@ provider "aws" {
   secret_key = var.use_floci ? "mock_secret_key" : null
 
   skip_credentials_validation = var.use_floci
-  skip_metadata_api_check    = var.use_floci
-  skip_requesting_account_id = var.use_floci
+  skip_metadata_api_check     = var.use_floci
+  skip_requesting_account_id  = var.use_floci
 
   s3_use_path_style = var.use_floci
 
@@ -44,7 +44,7 @@ provider "aws" {
       ec2 = local.floci_endpoint
 
       # Storage
-      s3 = local.floci_endpoint
+      s3  = local.floci_endpoint
       rds = local.floci_endpoint
 
       # Identity and access
@@ -52,6 +52,7 @@ provider "aws" {
       sts = local.floci_endpoint
 
       # Containers / Kubernetes
+      ecs = local.floci_endpoint
       eks = local.floci_endpoint
 
       # Configuration
@@ -62,7 +63,7 @@ provider "aws" {
       lambda         = local.floci_endpoint
       sqs            = local.floci_endpoint
       sns            = local.floci_endpoint
-      secretsmanager  = local.floci_endpoint
+      secretsmanager = local.floci_endpoint
       cloudwatchlogs = local.floci_endpoint
     }
   }

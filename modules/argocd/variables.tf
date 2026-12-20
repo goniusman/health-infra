@@ -1,6 +1,6 @@
-variable "bookverse_namespace_dependency" {
+variable "healthlink_namespace_dependency" {
   type        = any
-  description = "Explicit dependency on the Bookverse namespace creation"
+  description = "Explicit dependency on the healthlink namespace creation"
 }
 
 variable "argocd_namespace" {

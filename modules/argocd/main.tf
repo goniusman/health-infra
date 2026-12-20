@@ -52,7 +52,7 @@ resource "kubectl_manifest" "argocd_root_application" {
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: bookverse-application-stack
+  name: healthlink-application-stack
   namespace: ${kubernetes_namespace.argocd.metadata[0].name}
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -75,6 +75,6 @@ YAML
 
   depends_on = [
     helm_release.argocd,
-    var.bookverse_namespace_dependency
+    var.healthlink_namespace_dependency
   ]
 }

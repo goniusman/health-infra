@@ -7,7 +7,7 @@ terraform {
 
 variable "repo_name" {
   type    = string
-  default = "bookverse-api"
+  default = "healthlink-api"
 }
 
 resource "aws_ecr_repository" "this" {

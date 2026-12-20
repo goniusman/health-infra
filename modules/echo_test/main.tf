@@ -9,7 +9,7 @@ terraform {
   }
 }
 
-variable "bookverse_namespace" { type = string }
+variable "healthlink_namespace" { type = string }
 
 resource "kubernetes_namespace" "test_app" {
   metadata { name = "test-app" }

@@ -1,16 +1,16 @@
 # 1. Subnet Group (Assigns RDS to your private subnets)
 resource "aws_db_subnet_group" "postgres" {
-  name       = "bookverse-db-subnet-group"
+  name       = "healthlink-db-subnet-group"
   subnet_ids = var.private_subnet_ids # ✅ Fixed: using input variable
 
   tags = {
-    Name = "Bookverse DB Subnet Group"
+    Name = "healthlink DB Subnet Group"
   }
 }
 
 # 2. Security Group for RDS (Allows incoming traffic from EKS worker nodes)
 resource "aws_security_group" "rds_sg" {
-  name        = "bookverse-rds-sg"
+  name        = "healthlink-rds-sg"
   description = "Allow inbound traffic from EKS nodes to RDS"
   vpc_id      = var.vpc_id # ✅ Fixed: using input variable
 
@@ -32,12 +32,12 @@ resource "aws_security_group" "rds_sg" {
 
 # 3. RDS Instance
 resource "aws_db_instance" "postgres" {
-  identifier             = "bookverse-db"
+  identifier             = "healthlink-db"
   allocated_storage      = 20
   engine                 = "postgres"
   engine_version         = "15.3"
   instance_class         = "db.t3.micro"
-  db_name                = "bookversedb"
+  db_name                = "healthlinkdb"
   username               = "dbadmin"
   password               = "SuperSecretPassword123!"
   db_subnet_group_name   = aws_db_subnet_group.postgres.name

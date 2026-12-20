@@ -22,7 +22,7 @@ module "argocd" {
   cluster_endpoint                = module.eks.cluster_endpoint
   cluster_ca_certificate          = module.eks.cluster_certificate_authority_data
   cluster_name                    = module.eks.cluster_name
-  bookverse_namespace_dependency = module.eks.bookverse_namespace
+  healthlink_namespace_dependency = module.eks.healthlink_namespace
 
   depends_on = [module.eks]
 }

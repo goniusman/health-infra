@@ -12,17 +12,17 @@ module "kubernetes_bootstrap" {
 }
 
 # 2. Metrics Server
-# module "metrics_server" {
-#   source = "../../../modules/metrics_server"
+module "metrics_server" {
+  source = "../../../modules/metrics_server"
 
-#   providers = {
-#     helm = helm
-#   }
+  providers = {
+    helm = helm
+  }
 
-#   depends_on = [
-#     module.kubernetes_bootstrap
-#   ]
-# }
+  depends_on = [
+    module.kubernetes_bootstrap
+  ]
+}
 
 # 3. Istio Service Mesh & Ingress Gateway
 module "istio" {
@@ -63,7 +63,7 @@ module "argocd" {
     kubectl    = kubectl
   }
 
-  bookverse_namespace_dependency = module.kubernetes_bootstrap.bookverse_namespace
+  healthlink_namespace_dependency = module.kubernetes_bootstrap.healthlink_namespace
 
   # Override default Git parameters if needed
   repo_url        = "https://github.com/goniusman/health-infra.git"
@@ -77,16 +77,16 @@ module "argocd" {
 }
 
 # 6. Verification / Canary Deployment
-module "echo_test" {
-  source = "../../../modules/echo_test"
+# module "echo_test" {
+#   source = "../../../modules/echo_test"
 
-  providers = {
-    kubernetes = kubernetes
-  }
+#   providers = {
+#     kubernetes = kubernetes
+#   }
 
-  bookverse_namespace = module.kubernetes_bootstrap.bookverse_namespace
+#   healthlink_namespace = module.kubernetes_bootstrap.healthlink_namespace
 
-  depends_on = [
-    module.argocd
-  ]
-}
+#   depends_on = [
+#     module.argocd
+#   ]
+# }

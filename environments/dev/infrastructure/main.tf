@@ -17,7 +17,7 @@ module "eks" {
   source = "../../../modules/eks"
 
   env          = "dev"
-  cluster_name = "bookverse-dev-cluster"
+  cluster_name = "healthlink-dev-cluster"
 
   public_subnet_ids  = module.vpc.public_subnet_ids
   private_subnet_ids = module.vpc.private_subnet_ids
@@ -31,14 +31,14 @@ module "eks" {
 module "ecr" {
   source = "../../../modules/ecr"
 
-  repo_name = "bookverse-api-dev"
+  repo_name = "healthlink-api-dev"
 }
 
 # 4. S3 Storage Bucket
 module "s3" {
   source = "../../../modules/s3"
 
-  bucket_name = "bookverse-dev-assets-bucket"
+  bucket_name = "healthlink-dev-assets-bucket"
 }
 
 # 5. RDS PostgreSQL Database
@@ -65,13 +65,13 @@ module "redis" {
 # ------------------------------------------------------------------------------
 
 resource "aws_ssm_parameter" "cluster_name" {
-  name  = "/bookverse/dev/cluster_name"
+  name  = "/healthlink/dev/cluster_name"
   type  = "String"
   value = module.eks.cluster_name
 }
 
 resource "aws_ssm_parameter" "vpc_id" {
-  name  = "/bookverse/dev/vpc_id"
+  name  = "/healthlink/dev/vpc_id"
   type  = "String"
   value = module.vpc.vpc_id
 }

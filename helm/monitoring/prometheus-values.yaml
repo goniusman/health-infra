@@ -39,7 +39,7 @@ prometheus:
         - role: pod
           namespaces:
             names:
-              - bookverse
+              - healthlink
 
       relabel_configs:
         # Only scrape annotated pods
@@ -47,10 +47,10 @@ prometheus:
           action: keep
           regex: true
 
-        # 2. TARGET ONLY THE BOOKVERSE NAMESPACE 
+        # 2. TARGET ONLY THE healthlink NAMESPACE 
         - source_labels: [__meta_kubernetes_namespace]
           action: keep
-          regex: bookverse
+          regex: healthlink
 
         # Metrics path
         - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]

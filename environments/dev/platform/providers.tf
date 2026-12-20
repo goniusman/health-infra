@@ -54,7 +54,7 @@ provider "aws" {
 
 # Read Cluster Name from Layer 1 via SSM
 data "aws_ssm_parameter" "cluster_name" {
-  name = "/bookverse/dev/cluster_name"
+  name = "/healthlink/dev/cluster_name"
 }
 
 data "aws_eks_cluster" "this" {

@@ -22,7 +22,11 @@ output "cluster_certificate_authority_data" {
 }
 
 output "node_security_group_id" {
+  description = "Security Group ID attached to EKS worker nodes"
   value = aws_eks_cluster.main.vpc_config[0].cluster_security_group_id
 }
 
+# output "healthlink_namespace" { 
+#   value = kubernetes_namespace.healthlink.metadata[0].name
+# }
 

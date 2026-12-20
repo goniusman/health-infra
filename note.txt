@@ -1,8 +1,73 @@
-./scripts/trace-pod.sh book-76586bfd9d-pn98v bookverse
+===================================== Floci mocked
+>>>>>>>>> First
+cd health-infra/environments/dev/infrastructure
+./cluster.sh up 
+./cluster.sh down 
 
-terraform validate
+## terraform init -reconfigure
+## terraform apply -var="use_floci=true" -auto-approve
+
+>>>>> second
+cd health-infra/environments/dev/platform
+./cluster.sh up 
+./cluster.sh down 
+
+## terraform init -reconfigure
+## terraform apply -var="use_floci=true" -auto-approve
+
+
+
+
+aws ec2 run-instances \
+  --image-id ami-ubuntu2204 \
+  --instance-type t3.micro \
+  --key-name sre-training-local-key \
+  --subnet-id "$PRIVATE_SUBNET_1" \
+  --private-ip-address 10.20.11.10 \
+  --security-group-ids "$APP_SG_ID" \
+  --no-associate-public-ip-address \
+  --count 1 \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=sre-app-server-fixed-ip},{Key=Environment,Value=learning},{Key=Role,Value=application}]' \
+  --endpoint-url "$ENDPOINT"
+
+
+# Floci endpoint
+ENDPOINT="http://localhost:4566"
+# Training VPC
+VPC_ID="vpc-91de64df"
+# Internet Gateway
+IGW_ID="igw-105b0d93"
+# Public subnets
+PUBLIC_SUBNET_1="subnet-c118b88f"
+PUBLIC_SUBNET_2="subnet-924f3b69"
+# Private subnets
+PRIVATE_SUBNET_1="subnet-12b5f8cc"
+PRIVATE_SUBNET_2="subnet-caeae189"
+# Route tables
+PUBLIC_RT_ID="rtb-5c5d7ac0"
+PRIVATE_RT_ID="rtb-a778c208"
+# Elastic IP
+EIP_ALLOC_ID="eipalloc-004b6ff9a4e0c6d38"
+# SG
+WEB_SG_ID="sg-3a7a5a5f0c00b3a47"
+APP_SG_ID="sg-b95cad18c91b04372"
+DB_SG_ID="sg-32e37a767cec48e4f"
+
+
+
+
+
+
+
+
+
+
+./scripts/trace-pod.sh book-76586bfd9d-pn98v healthlink
+
+
 terraform init
 terraform init -reconfigure
+terraform validate
 terraform plan 
 
 >>>>>>>>> First apply(Terraform initializes providers before creating resources.)
@@ -13,7 +78,7 @@ terraform apply -target=module.eks
 terraform apply
 
 >>>>>> Remove or move it
-terraform state rm module.eks.kubernetes_namespace.bookverse
+terraform state rm module.eks.kubernetes_namespace.healthlink
 
 dev/infrastructure
 Terraform State
@@ -49,16 +114,6 @@ terraform plan -out=tfplan
 terraform apply tfplan
 
 
-===================================== Floci mocked
->>>>>>>>> First
-cd environments/dev/infrastructure
-terraform init -reconfigure
-terraform apply -var="use_floci=true" -auto-approve
-
->>>>> second
-cd environments/dev/platform
-terraform init -reconfigure
-terraform apply -var="use_floci=true" -auto-approve
 
 >>>>> Destroy 
 terraform destroy -auto-approve

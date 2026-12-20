@@ -23,12 +23,12 @@ variable "use_floci" {
 # Only create AWS ElastiCache resources if NOT using Floci
 resource "aws_elasticache_subnet_group" "this" {
   count      = var.use_floci ? 0 : 1
-  name       = "bookverse-${var.env}-redis-subnet"
+  name       = "healthlink-${var.env}-redis-subnet"
   subnet_ids = var.private_subnet_ids
 }
 
 resource "aws_security_group" "redis" {
-  name   = "bookverse-${var.env}-redis-sg"
+  name   = "healthlink-${var.env}-redis-sg"
   vpc_id = var.vpc_id
 
   ingress {
@@ -41,7 +41,7 @@ resource "aws_security_group" "redis" {
 
 resource "aws_elasticache_cluster" "this" {
   count                = var.use_floci ? 0 : 1
-  cluster_id           = "bookverse-${var.env}-redis"
+  cluster_id           = "healthlink-${var.env}-redis"
   engine               = "redis"
   node_type            = "cache.t3.micro"
   num_cache_nodes      = 1

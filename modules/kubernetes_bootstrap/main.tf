@@ -9,9 +9,9 @@ terraform {
 }
 
 
-resource "kubernetes_namespace" "bookverse" {
+resource "kubernetes_namespace" "healthlink" {
   metadata {
-    name = "bookverse"
+    name = "healthlink"
 
     labels = {
       istio-injection = "enabled"
@@ -19,6 +19,6 @@ resource "kubernetes_namespace" "bookverse" {
   }
 }
 
-output "bookverse_namespace" {
-  value = kubernetes_namespace.bookverse.metadata[0].name
+output "healthlink_namespace" {
+  value = kubernetes_namespace.healthlink.metadata[0].name
 }
