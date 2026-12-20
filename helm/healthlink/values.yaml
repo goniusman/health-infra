@@ -1,5 +1,5 @@
 global:
-  namespace: healthlink
+  namespace: goniusman
 applications:
   # gateway:
   - name: gateway
@@ -9,7 +9,7 @@ applications:
     startupProbe: false
     replicaCount: 1
     image:
-      repository: docker.io/healthlink/gateway
+      repository: docker.io/goniusman/gateway
       tag: "53c7e7fcd50efc7d561b3a257cd66545d9e96134"
       # pullPolicy: IfNotPresent
     service:
@@ -24,7 +24,7 @@ applications:
     startupProbe: true
     replicaCount: 1
     image:
-      repository: docker.io/healthlink/auth
+      repository: docker.io/goniusman/hauth
       tag: "314af311a47e577cf7c24abf8b3f27c4c37f57e0"
     service:
       port: 3000
@@ -37,7 +37,7 @@ applications:
     startupProbe: true
     replicaCount: 1
     image:
-      repository: docker.io/healthlink/book
+      repository: docker.io/goniusman/book
       tag: "24661ced0f193692f6e70e938b857919d4195079"
     service:
       port: 3000
@@ -50,7 +50,7 @@ applications:
     startupProbe: true
     replicaCount: 1
     image:
-      repository: docker.io/healthlink/order
+      repository: docker.io/goniusman/order
       tag: "24661ced0f193692f6e70e938b857919d4195079"
     service:
       port: 3000
@@ -63,7 +63,7 @@ applications:
     startupProbe: true
     replicaCount: 1
     image:
-      repository: docker.io/healthlink/user
+      repository: docker.io/goniusman/user
       tag: "c714bdfd9870d7c403bed063ef6f2c4924d687a1"
     service:
       port: 3000
@@ -75,7 +75,7 @@ applications:
     startupProbe: true
     replicaCount: 1
     image:
-      repository: docker.io/healthlink/review
+      repository: docker.io/goniusman/hreview
       tag: "39fd49cb928ed3e3826b3dedfadb9b26528d37b1"
     service:
       port: 3000
@@ -88,11 +88,11 @@ applications:
     startupProbe: false
     replicaCount: 1
     image:
-      repository: docker.io/healthlink/notification
+      repository: docker.io/goniusman/hnotification
       tag: "2d79e6b3be75863bcfc6e537a6c1aa93774baa03"
     service:
       port: 3000
-# Default values for healthlink.
+# Default values for goniusman.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
