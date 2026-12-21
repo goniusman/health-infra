@@ -29,7 +29,6 @@ applications:
     service:
       port: 3000
       micro_port: 8877
- 
   # user:
   - name: user
     enabled: false
@@ -51,7 +50,7 @@ applications:
     replicaCount: 1
     image:
       repository: docker.io/goniusman/hreview
-      tag: "fda8c305fe6e476982543aa891497b869a59f2bd"
+      tag: "fa7cf696c5ddf429cf00556e1ecc36427fd3abc9"
     service:
       port: 3000
       # micro_port: 8877
@@ -64,7 +63,7 @@ applications:
     replicaCount: 1
     image:
       repository: docker.io/goniusman/hnotification
-      tag: "fda8c305fe6e476982543aa891497b869a59f2bd"
+      tag: "fa7cf696c5ddf429cf00556e1ecc36427fd3abc9"
     service:
       port: 3000
 # Default values for goniusman.
