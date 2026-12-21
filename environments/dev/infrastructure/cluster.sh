@@ -18,17 +18,25 @@ case "$1" in
     up)
         echo "=== [UP] Deploying Infrastructure to Floci ==="
 
-        if command -v floci &> /dev/null; then
-            if floci status &> /dev/null; then
-                echo "--> Floci is already running, skipping start."
-            else
-                echo "--> Starting Floci..."
-                floci start
-            fi
-        else
-            echo "Warning: 'floci' command not found in PATH" >&2
-            exit 1
-        fi
+        # if command -v floci &> /dev/null; then
+        #     if floci status &> /dev/null; then
+        #         echo "--> Floci is already running, skipping start."
+        #     else
+        #         echo "--> Starting Floci..."
+        #         floci start
+        #     fi
+        # else
+        #     echo "Warning: 'floci' command not found in PATH" >&2
+        #     exit 1
+        # fi
+
+        # echo "--> Starting Floci..."
+        # if command -v floci &> /dev/null; then
+        #     floci start
+        # else
+        #     echo "Warning: 'floci' command not found in PATH" >&2
+        #     exit 1
+        # fi
 
         echo "--> Initializing Terraform..."
         # terraform init 
@@ -53,18 +61,18 @@ case "$1" in
         terraform destroy -var="use_floci=true" -auto-approve
 
         # echo "--> Stopping Floci process/containers..."
-        # if command -v floci &> /dev/null; then
-        #     floci stop || true
-        # fi
+        if command -v floci &> /dev/null; then
+            floci stop || true
+        fi
 
-        # # Stop Floci container if running directly via Docker
-        # if command -v docker &> /dev/null; then
-        #     docker stop $(docker ps -q --filter "ancestor=floci") 2>/dev/null || true
-        #     docker rm -f $(docker ps -a -q --filter "ancestor=floci") 2>/dev/null || true
+        # Stop Floci container if running directly via Docker
+        if command -v docker &> /dev/null; then
+            docker stop $(docker ps -q --filter "ancestor=floci") 2>/dev/null || true
+            docker rm -f $(docker ps -a -q --filter "ancestor=floci") 2>/dev/null || true
 
-        #     echo "--> Reclaiming disk space (pruning unused Docker containers, images & volumes)..."
-        #     docker system prune --volumes -f
-        # fi
+            echo "--> Reclaiming disk space (pruning unused Docker containers, images & volumes)..."
+            docker system prune --volumes -f
+        fi
 
         echo "--> Removing local Terraform state, cached providers, and locks..."
         rm -rf .terraform .terraform.lock.hcl terraform.tfstate terraform.tfstate.backup

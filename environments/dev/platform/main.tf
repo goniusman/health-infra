@@ -12,17 +12,17 @@ module "kubernetes_bootstrap" {
 }
 
 # 2. Metrics Server
-module "metrics_server" {
-  source = "../../../modules/metrics_server"
+# module "metrics_server" {
+#   source = "../../../modules/metrics_server"
 
-  providers = {
-    helm = helm
-  }
+#   providers = {
+#     helm = helm
+#   }
 
-  depends_on = [
-    module.kubernetes_bootstrap
-  ]
-}
+#   depends_on = [
+#     module.kubernetes_bootstrap
+#   ]
+# }
 
 # 3. Istio Service Mesh & Ingress Gateway
 module "istio" {
@@ -75,6 +75,12 @@ module "argocd" {
     module.istio
   ]
 }
+
+
+# import {
+#   to = module.kubernetes_bootstrap.kubernetes_namespace.healthlink
+#   id = "healthlink"
+# }
 
 # 6. Verification / Canary Deployment
 # module "echo_test" {

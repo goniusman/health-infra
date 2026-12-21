@@ -96,8 +96,8 @@ data:
   # upstream order_cluster  { server order:3000; }
   # ---------------------------------------------------------
   upstreams.conf: |
-    upstream auth_cluster   { server auth:3000; }
-    upstream review_cluster  { server review:3000; }
+    upstream auth_cluster   { server hauth:3000; }
+    upstream review_cluster  { server hreview:3000; }
 
 
   # ---------------------------------------------------------
