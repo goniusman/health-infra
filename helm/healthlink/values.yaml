@@ -50,7 +50,7 @@ applications:
     replicaCount: 1
     image:
       repository: docker.io/goniusman/hreview
-      tag: "5a580d28d1b032ede834538c4c7a53c611f89440"
+      tag: "1c600d1f1698ce0640b3acbc2431e371b54c17a8"
     service:
       port: 3000
       # micro_port: 8877
