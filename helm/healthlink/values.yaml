@@ -50,7 +50,7 @@ applications:
     replicaCount: 1
     image:
       repository: docker.io/goniusman/hreview
-      tag: "8d898a436b056f932d9c45dc98ea18d354a51560"
+      tag: "5a580d28d1b032ede834538c4c7a53c611f89440"
     service:
       port: 3000
       # micro_port: 8877
@@ -63,7 +63,7 @@ applications:
     replicaCount: 1
     image:
       repository: docker.io/goniusman/hnotification
-      tag: "40321e4b03e474df18539d112217144bea492da1"
+      tag: "5a580d28d1b032ede834538c4c7a53c611f89440"
     service:
       port: 3000
 # Default values for goniusman.
